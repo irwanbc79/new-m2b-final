@@ -271,7 +271,7 @@ body{background:#f7f5f0;font-family:'DM Sans',sans-serif;color:#0f0f14;font-size
   ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
 </style>
-{{-- ═══ GOOGLE ANALYTICS 4 — dataLayer & tracking helper siap instan ═══ --}}
+{{-- ═══ GOOGLE ANALYTICS 4 — dataLayer & tracking helper siap instan (Strict Privacy & Zero-PII) ═══ --}}
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -279,14 +279,21 @@ window.gtag = gtag;
 window.trackM2BLead = function(action, category, label, value) {
   try {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', action, {
+      var eventParams = {
         'event_category': category || 'Lead Generation',
-        'event_label': label || window.location.pathname,
-        'value': value !== undefined ? value : 1
-      });
+        'event_label': label || 'm2b_portal',
+        'value': typeof value === 'number' ? value : 1
+      };
+      // Debug mode via URL param (?debug_ga4=1) atau localStorage ('ga4_debug' === '1')
+      if (window.location.search.indexOf('debug_ga4=1') !== -1 || localStorage.getItem('ga4_debug') === '1') {
+        eventParams.debug_mode = true;
+        console.log('[GA4 DebugView Event]', action, eventParams);
+      }
+      window.gtag('event', action, eventParams);
     }
   } catch(e) {
-    console.warn('GA4 tracking error', e);
+    // AdBlock / Network issue must NEVER break user actions
+    console.warn('GA4 non-blocking error:', e);
   }
 };
 </script>
@@ -718,7 +725,7 @@ window.trackM2BLead = function(action, category, label, value) {
           this.inquiryId = data.inquiry_id;
           this.inquiryWaText = data.wa_text;
           if (window.trackM2BLead) {
-            window.trackM2BLead('generate_lead', 'B2B Cargo & Customs', data.invoice_no || this.inquiryService);
+            window.trackM2BLead('generate_lead', 'B2B Cargo & Customs', this.inquiryService || 'general_inquiry');
           }
           
           if (this.inquiryService === 'paid') {
@@ -946,7 +953,7 @@ window.trackM2BLead = function(action, category, label, value) {
 
         <!-- WA Confirm Button -->
         <a :href="'https://wa.me/6281263027818?text=' + inquiryWaText" target="_blank"
-          @click="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'B2B Payment Confirmation', inquiryInvoiceNo); openB2bInquiry = false"
+          @click="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'B2B Payment Confirmation', 'wa_payment_confirmation'); openB2bInquiry = false"
           style="background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(37,211,102,0.3);transition:transform 0.2s"
           onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
           <span>💬</span>
@@ -969,7 +976,7 @@ window.trackM2BLead = function(action, category, label, value) {
 
         <!-- Redirect WA Button -->
         <a :href="'https://wa.me/6281263027818?text=' + inquiryWaText" target="_blank"
-          @click="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'B2B Inquiry Sales Chat', inquiryInvoiceNo); openB2bInquiry = false"
+          @click="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'B2B Inquiry Sales Chat', 'wa_sales_chat'); openB2bInquiry = false"
           style="background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(37,211,102,0.3);width:100%;transition:transform 0.2s"
           onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
           <span>💬</span>

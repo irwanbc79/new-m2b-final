@@ -209,7 +209,7 @@ window.addEventListener('scroll',function(){
       </div>
       <div>
         <a href="{{ route('blog.kalkulator') }}"
-           onclick="if (window.trackM2BLead) window.trackM2BLead('click_calculator_cta', 'Blog Contextual CTA', '{{ $post->slug }}')"
+           onclick="if (window.trackM2BLead) window.trackM2BLead('click_calculator_cta', 'Blog Contextual CTA', 'post_callout')"
            style="display:inline-flex;align-items:center;gap:8px;background:#f5b91c;color:#0f0f14;padding:12px 20px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;transition:transform .15s">
           <span>🧮 Buka Kalkulator Pabean</span> →
         </a>
@@ -220,7 +220,7 @@ window.addEventListener('scroll',function(){
     <div style="margin-top:32px;padding:20px 28px;background:#fff;border-radius:12px;border:1px solid #e5e2dc;display:flex;align-items:center;gap:12px;flex-wrap:wrap" class="share-row">
       <span style="font-size:13px;font-weight:600;color:#555;white-space:nowrap;flex-shrink:0" x-text="$store.lang.t('Bagikan artikel ini:', 'Share this article:', '分享这篇文章：', 'شارك هذا المقال:')">Bagikan artikel ini:</span>
       <a href="https://wa.me/?text={{ urlencode($post->title . ' — ' . url()->current()) }}" target="_blank"
-         onclick="if (window.trackM2BLead) window.trackM2BLead('share_whatsapp', 'Blog Share WhatsApp', '{{ $post->slug }}')"
+         onclick="if (window.trackM2BLead) window.trackM2BLead('share_whatsapp', 'Blog Share WhatsApp', 'social_share')"
          style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:13px">💬 WhatsApp</a>
       <a href="https://twitter.com/intent/tweet?text={{ urlencode($post->title) }}&url={{ urlencode(url()->current()) }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:13px">𕪏 Twitter</a>
       <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url()->current()) }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:#0A66C2;color:#fff;text-decoration:none;font-weight:600;font-size:13px">in LinkedIn</a>
@@ -245,7 +245,7 @@ window.addEventListener('scroll',function(){
         '您好 M2B，我关于这篇文章有一个问题：{{ $post->title }}',
         'مرحباً M2B، لدي سؤال حول المقال: {{ $post->title }}'
       ))" target="_blank"
-         onclick="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'Blog Post Consultation', '{{ $post->slug }}')"
+         onclick="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'Blog Post Consultation', 'post_consultation')"
          style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:13px"
          x-text="$store.lang.t('💬 Ada pertanyaan seputar artikel ini? Chat kami', '💬 Have questions about this article? Chat with us', '💬 对这篇文章有疑问？联系我们', '💬 لديك أسئلة حول هذا المقال؟ تواصل معنا')">
          💬 Ada pertanyaan seputar artikel ini? Chat kami

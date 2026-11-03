@@ -476,7 +476,7 @@
                         {{-- WhatsApp Action --}}
                         <div>
                             <a :href="'https://wa.me/6281263027818?text=' + encodeURIComponent('Halo Tim M2B, saya telah menghitung estimasi impor dengan CIF $' + formatNumber(cifUsd) + ' dan total billing ' + formatRupiah(totalBilling) + '. Saya ingin konsultasi jasa kepabeanan PPJK dan pengurusan PIB.')"
-                               onclick="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'Calculator Consultation', 'CIF $' + formatNumber(cifUsd))"
+                               onclick="if (window.trackM2BLead) window.trackM2BLead('click_whatsapp', 'Calculator Consultation', 'customs_calculator')"
                                target="_blank" rel="noopener noreferrer"
                                class="pabean-calc-btn-wa">
                                 <span>💬</span> Konsultasikan via WhatsApp PPJK
