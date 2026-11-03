@@ -39,6 +39,8 @@ $anonymousPage = fn ($route) => $route
 
 $anonymousPage(Route::get("/blog", [BlogController::class, "index"]))->name("blog.index");
 $anonymousPage(Route::get("/blog/feed", [BlogController::class, "feed"]))->name("blog.feed");
+$anonymousPage(Route::get("/ads.txt", fn () => response("google.com, pub-5616961797801657, DIRECT, f08c47fec0942fa0\n", 200, ['Content-Type' => 'text/plain; charset=utf-8'])))->name("ads.txt");
+$anonymousPage(Route::get("/blog/ads.txt", fn () => response("google.com, pub-5616961797801657, DIRECT, f08c47fec0942fa0\n", 200, ['Content-Type' => 'text/plain; charset=utf-8'])))->name("blog.ads.txt");
 $anonymousPage(Route::get("/blog/kalkulator-bea-masuk", [BlogController::class, "kalkulator"]))->name("blog.kalkulator"); // must precede /blog/{slug}
 $anonymousPage(Route::get("/blog/{slug}", [BlogController::class, "show"]))->name("blog.show");
 

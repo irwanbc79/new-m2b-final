@@ -2,6 +2,11 @@
 
 return [
 
+    'cms' => [
+        'url'   => env('CMS_API_URL'),
+        'token' => env('CMS_API_TOKEN'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -37,13 +42,15 @@ return [
 
 
     'adsense' => [
-        'publisher_id'   => env('ADSENSE_PUBLISHER_ID', 'ca-pub-5616961797801657'),
+        'publisher_id'     => env('ADSENSE_PUBLISHER_ID') ?: 'ca-pub-5616961797801657',
         // Production-safe account slots. Environment variables remain authoritative,
         // but the application must never fall back to the invalid 0000000000 placeholder.
-        'slot_id'         => env('ADSENSE_SLOT_ID', '4457701474'),
-        'slot_in_content' => env('ADSENSE_SLOT_IN_CONTENT', '8299147673'),
-        'slot_post_read'  => env('ADSENSE_SLOT_POST_READ',  '1448394751'),
-        'slot_in_feed'    => env('ADSENSE_SLOT_IN_FEED',    '4457701474'),
+        'slot_id'          => env('ADSENSE_SLOT_ID') ?: '4457701474',
+        'slot_above_fold'  => env('ADSENSE_SLOT_ABOVE_FOLD') ?: '4457701474',
+        'slot_in_content'  => env('ADSENSE_SLOT_IN_CONTENT') ?: '8299147673',
+        'slot_post_read'   => env('ADSENSE_SLOT_POST_READ') ?: '1448394751',
+        'slot_sidebar'     => env('ADSENSE_SLOT_SIDEBAR') ?: '4457701474',
+        'slot_in_feed'     => env('ADSENSE_SLOT_IN_FEED') ?: '4457701474',
     ],
 
     'mora' => [

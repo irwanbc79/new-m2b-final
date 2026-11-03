@@ -152,8 +152,15 @@ window.addEventListener('scroll',function(){
   </div>
 </div>
 
-<section style="padding:60px 40px;background:#f7f5f0">
-  <div style="max-width:800px;margin:0 auto">
+<style>
+@media (max-width: 1024px) {
+  .blog-show-sidebar { display: none !important; }
+  .blog-show-container { display: block !important; }
+}
+</style>
+<section style="padding:60px 20px;background:#f7f5f0">
+  <div style="max-width:1160px;margin:0 auto;display:flex;gap:36px;align-items:flex-start;" class="blog-show-container">
+    <div style="flex:1;min-width:0;max-width:800px;margin:0 auto;" class="blog-article-col">
      @if($heroImage = $post->imageUrl())
     {{-- Gambar hero artikel = kandidat LCP halaman ini, jadi eager +
          fetchpriority tinggi (dulu lazy: LCP tertunda sampai JS selesai).
@@ -175,13 +182,16 @@ window.addEventListener('scroll',function(){
       @foreach($paragraphs as $i => $para)
         @continue(trim($para) === '')
         {!! $para !!}@if($i < $total - 1)</p>@endif
-        @if($i === 3)<x-adsense-block type="in_content" />@endif
-        @if($total > 10 && $i === 8)<x-adsense-block type="in_content" />@endif
+        {{-- Slot 1: Above the fold (setelah paragraf ke-2) --}}
+        @if($i === 1)<x-adsense-block type="above_fold" />@endif
+        {{-- Slot 2: In-article (tengah konten / setiap 5-6 paragraf) --}}
+        @if($total >= 7 && $i === 5)<x-adsense-block type="in_content" />@endif
+        @if($total > 12 && $i === 10)<x-adsense-block type="in_content" />@endif
       @endforeach
       <!-- google_ad_section_end -->
     </div>
 
-    {{-- Post-read ad — zona engagement tinggi setelah selesai baca --}}
+    {{-- Slot 3: Below Content (tepat setelah artikel selesai, sebelum komentar / related) --}}
     <x-adsense-block type="post_read" />
 
     {{-- Interactive Calculator Contextual Callout --}}
@@ -261,6 +271,19 @@ window.addEventListener('scroll',function(){
       </div>
     </div>
     @endif
+    </div>
+
+    {{-- Slot 4: Sticky Sidebar (Desktop only) --}}
+    <aside class="blog-show-sidebar" style="width:300px;flex-shrink:0;">
+      <div style="position:sticky;top:20px;display:flex;flex-direction:column;gap:20px;">
+        <x-adsense-block type="sidebar" />
+        <div style="background:#fff;border:1px solid #e5e2dc;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,0.02)">
+          <h4 style="font-family:Syne;font-weight:800;font-size:14px;color:#0b1120;margin-bottom:8px">🧮 Kalkulator Bea Masuk</h4>
+          <p style="font-size:12px;color:#64748b;line-height:1.5;margin-bottom:12px">Hitung estimasi Bea Masuk, PPN 11%, dan PPh 22 impor barang secara instan &amp; akurat.</p>
+          <a href="{{ route('blog.kalkulator') }}" style="display:block;text-align:center;padding:8px 14px;background:#1e3a5f;color:#fff;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">Coba Sekarang →</a>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 @endsection
