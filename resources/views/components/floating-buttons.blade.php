@@ -39,6 +39,11 @@
       this.loading = false;
       this.csModalOpen = false;
 
+      if (window.trackM2BLead) {
+        window.trackM2BLead(platform === 'telegram' ? 'click_telegram' : 'click_whatsapp', 'Floating CS Lead Form', platform);
+        window.trackM2BLead('generate_lead', 'Floating CS Lead Form', this.csName || 'Lead');
+      }
+
       if (platform === 'telegram') {
         const tgUrl = `https://t.me/6281263027818`;
         window.open(tgUrl, '_blank');
@@ -101,21 +106,21 @@
       x-cloak>
       
       {{-- 1. Ajukan B2B / Minta Penawaran --}}
-      <a href="#" @click.prevent="waOpen = false; window.dispatchEvent(new CustomEvent('open-b2b-modal'))"
+      <a href="#" @click.prevent="waOpen = false; if (window.trackM2BLead) window.trackM2BLead('click_b2b_quote', 'Floating Quick Reply', 'Minta Penawaran'); window.dispatchEvent(new CustomEvent('open-b2b-modal'))"
         class="wa-chip wa-chip-b2b"
         x-text="$store.lang.t('💼 Minta Penawaran (B2B)', '💼 Request Quote (B2B)', '💼 索取报价 (B2B)', '💼 طلب عرض سعر (B2B)')">
         💼 Minta Penawaran (B2B)
       </a>
 
       {{-- 2. Chat dengan CS (Opens Lead Form) --}}
-      <a href="#" @click.prevent="waOpen = false; csModalOpen = true"
+      <a href="#" @click.prevent="waOpen = false; csModalOpen = true; if (window.trackM2BLead) window.trackM2BLead('open_cs_modal', 'Floating Quick Reply', 'Chat CS')"
         class="wa-chip"
         x-text="$store.lang.t('💬 Chat dengan CS', '💬 Chat with CS', '💬 与客服联系', '💬 التحدث مع خدمة العملاء')">
         💬 Chat dengan CS
       </a>
 
       {{-- 3. Cek Status Shipment (Direct link to portal) --}}
-      <a href="https://portal.m2b.co.id" target="_blank" rel="noopener" @click="waOpen = false"
+      <a href="https://portal.m2b.co.id" target="_blank" rel="noopener" @click="waOpen = false; if (window.trackM2BLead) window.trackM2BLead('click_portal_status', 'Floating Quick Reply', 'Cek Status Shipment')"
         class="wa-chip wa-chip-portal"
         x-text="$store.lang.t('📦 Cek Status Shipment', '📦 Check Shipment Status', '📦 查询运输状态', '📦 التحقق من حالة الشحنة')">
         📦 Cek Status Shipment
@@ -123,7 +128,7 @@
     </div>
 
     {{-- WA Button utama --}}
-    <button @click="waOpen = !waOpen" class="wa-btn wa-btn-main"
+    <button @click="waOpen = !waOpen; if (waOpen && window.trackM2BLead) window.trackM2BLead('open_wa_menu', 'Floating Button', 'WhatsApp Menu')" class="wa-btn wa-btn-main"
       aria-label="WhatsApp M2B">
       <span x-show="!waOpen" style="display:flex;align-items:center;justify-content:center">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width:36px;height:36px;fill:#fff;display:block">
@@ -136,6 +141,7 @@
 
   {{-- Telegram Button --}}
   <a href="https://t.me/6281263027818" target="_blank" rel="noopener" class="tg-btn-main"
+    @click="if (window.trackM2BLead) window.trackM2BLead('click_telegram', 'Floating Button', 'Telegram CS')"
     aria-label="Telegram M2B" title="Telegram M2B">
     <span style="display:flex;align-items:center;justify-content:center">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" style="width:34px;height:34px;fill:#fff;display:block">
@@ -217,12 +223,13 @@
   class="show-mobile"
   x-cloak
   style="position:fixed;bottom:0;left:0;right:0;z-index:9990;background:#fff;border-top:1px solid #e5e2dc;padding:10px 16px;display:flex;gap:8px;box-shadow:0 -4px 20px rgba(0,0,0,0.1)">
-  <a href="#" @click.prevent="window.dispatchEvent(new CustomEvent('open-b2b-modal'))"
+  <a href="#" @click.prevent="if (window.trackM2BLead) window.trackM2BLead('click_b2b_quote', 'Sticky Mobile Bar', 'Inquiry B2B'); window.dispatchEvent(new CustomEvent('open-b2b-modal'))"
     style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:13px"
     x-text="$store.lang.t('💼 Inquiry B2B', '💼 B2B Inquiry', '💼 B2B 询盘', '💼 استفسار B2B')">
     💼 Inquiry B2B
   </a>
   <a href="https://portal.m2b.co.id" target="_blank" rel="noopener"
+    @click="if (window.trackM2BLead) window.trackM2BLead('click_portal_status', 'Sticky Mobile Bar', 'Login Portal')"
     style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:10px;background:#1e3a5f;color:#fff;text-decoration:none;font-weight:700;font-size:13px"
     x-text="$store.lang.t('🔐 Login Portal', '🔐 Portal Login', '🔐 登录门户', '🔐 دخول البوابة')">
     🔐 Login Portal
