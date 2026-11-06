@@ -23,11 +23,19 @@ $isSidebar = in_array($type, ['sidebar', 'sticky_sidebar', 'slot_4']);
 @endphp
 
 @if($publisherIsValid && $slotIsValid)
-<div class="ad-container ad-block-{{ $type ?? 'default' }} {{ $class }}"
+@if($isSidebar)
+<style>
+.ad-slot-sidebar-desktop { display: none !important; }
+@media (min-width: 1024px) {
+    .ad-slot-sidebar-desktop { display: block !important; }
+}
+</style>
+@endif
+<div class="ad-container ad-block-{{ $type ?? 'default' }} {{ $class }} {{ $isSidebar ? 'ad-slot-sidebar-desktop' : '' }}"
      style="margin:24px auto;text-align:center;min-height:{{ $minHeight }};contain:layout style;width:100%;max-width:{{ $isSidebar ? '300px' : '100%' }}"
      aria-label="Advertisement">
     <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;font-family:monospace;text-align:center;margin-bottom:6px">Iklan</div>
-    <ins class="adsbygoogle"
+    <ins class="adsbygoogle {{ $isSidebar ? 'ad-slot-sidebar-desktop' : '' }}"
          style="display:block;min-height:{{ $minHeight }};{{ $isSidebar ? 'width:300px;margin:0 auto;' : '' }}"
          data-ad-client="{{ $publisherId }}"
          data-ad-slot="{{ $resolvedSlot }}"
@@ -36,11 +44,27 @@ $isSidebar = in_array($type, ['sidebar', 'sticky_sidebar', 'slot_4']);
          @if($isLazy) data-ad-lazy="true" @endif></ins>
     @if(!$isLazy)
         @if($isSidebar)
-        {{-- Pola Resmi Google: Cegah ad request tersembunyi pada viewport ponsel (< 1024px) --}}
+        {{-- Pola Resmi Google: CSS media query display:none pada <ins> + JS idempotent guard (cegah double-push & dukung resize/rotasi) --}}
         <script>
-        if (window.innerWidth >= 1024) {
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        }
+        (function() {
+            var sidebarAdInitialized = false;
+            function tryInitSidebarAd() {
+                if (sidebarAdInitialized) return;
+                if (window.innerWidth >= 1024) {
+                    sidebarAdInitialized = true;
+                    try {
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                    } catch (e) {}
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', tryInitSidebarAd);
+            } else {
+                tryInitSidebarAd();
+            }
+            window.addEventListener('resize', tryInitSidebarAd, { passive: true });
+            window.addEventListener('orientationchange', tryInitSidebarAd, { passive: true });
+        })();
         </script>
         @else
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
