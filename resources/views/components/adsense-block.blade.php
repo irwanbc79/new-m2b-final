@@ -35,7 +35,16 @@ $isSidebar = in_array($type, ['sidebar', 'sticky_sidebar', 'slot_4']);
          data-full-width-responsive="{{ $isSidebar ? 'false' : 'true' }}"
          @if($isLazy) data-ad-lazy="true" @endif></ins>
     @if(!$isLazy)
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        @if($isSidebar)
+        {{-- Pola Resmi Google: Cegah ad request tersembunyi pada viewport ponsel (< 1024px) --}}
+        <script>
+        if (window.innerWidth >= 1024) {
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        }
+        </script>
+        @else
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        @endif
     @endif
 </div>
 @elseif(config('app.env') !== 'production')
