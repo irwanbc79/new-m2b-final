@@ -263,7 +263,8 @@ body{background:#f7f5f0;font-family:'DM Sans',sans-serif;color:#0f0f14;font-size
 }
 </style>
 @yield('head')
-{{-- ═══ GOOGLE ADSENSE ═══ --}}
+{{-- ═══ GOOGLE ADSENSE (Blog Only — Business Pages Protected: Beranda, Karir, Tim, Tentang Kami, Dokumen) ═══ --}}
+@if(request()->is('blog*'))
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5616961797801657" crossorigin="anonymous" data-cfasync="false"></script>
@@ -271,6 +272,7 @@ body{background:#f7f5f0;font-family:'DM Sans',sans-serif;color:#0f0f14;font-size
   ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
 </style>
+@endif
 {{-- ═══ GOOGLE ANALYTICS 4 — dataLayer & tracking helper siap instan (Strict Privacy & Zero-PII) ═══ --}}
 <script>
 window.dataLayer = window.dataLayer || [];
