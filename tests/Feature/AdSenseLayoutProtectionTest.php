@@ -38,6 +38,10 @@ class AdSenseLayoutProtectionTest extends TestCase
         $privacyResponse = $this->get('/privacy-policy');
         $privacyResponse->assertStatus(200);
         $privacyResponse->assertDontSee('pagead2.googlesyndication.com');
+
+        $kalkulatorResponse = $this->get('/blog/kalkulator-bea-masuk');
+        $kalkulatorResponse->assertStatus(200);
+        $kalkulatorResponse->assertDontSee('pagead2.googlesyndication.com');
     }
 
     public function test_blog_pages_load_adsense_script(): void

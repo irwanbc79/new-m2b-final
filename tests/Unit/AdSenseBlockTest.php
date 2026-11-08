@@ -44,4 +44,23 @@ class AdSenseBlockTest extends TestCase
         $response->assertHeader('Content-Type', 'text/plain; charset=utf-8');
         $this->assertStringContainsString('google.com, pub-5616961797801657, DIRECT, f08c47fec0942fa0', $response->getContent());
     }
+
+    public function test_business_pages_are_free_from_adsense_script(): void
+    {
+        $homeResponse = $this->get('/');
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertDontSee('pagead2.googlesyndication.com');
+
+        $aboutResponse = $this->get('/tentang-kami');
+        $aboutResponse->assertStatus(200);
+        $aboutResponse->assertDontSee('pagead2.googlesyndication.com');
+
+        $karirResponse = $this->get('/karir');
+        $karirResponse->assertStatus(200);
+        $karirResponse->assertDontSee('pagead2.googlesyndication.com');
+
+        $blogResponse = $this->get('/blog');
+        $blogResponse->assertStatus(200);
+        $blogResponse->assertSee('pagead2.googlesyndication.com');
+    }
 }

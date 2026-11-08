@@ -263,11 +263,11 @@ body{background:#f7f5f0;font-family:'DM Sans',sans-serif;color:#0f0f14;font-size
 }
 </style>
 @yield('head')
-{{-- ═══ GOOGLE ADSENSE (Blog Only — Business Pages Protected: Beranda, Karir, Tim, Tentang Kami, Dokumen) ═══ --}}
-@if(request()->is('blog*'))
+{{-- ═══ GOOGLE ADSENSE (Strict: Blog Reading Only — Business Pages & Calculator Protected) ═══ --}}
+@if((request()->routeIs('blog.show', 'blog.index') || request()->is('blog') || request()->is('blog/*')) && !request()->is('blog/kalkulator*'))
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5616961797801657" crossorigin="anonymous" data-cfasync="false"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5616961797801657" crossorigin="anonymous"></script>
 <style>
   ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
