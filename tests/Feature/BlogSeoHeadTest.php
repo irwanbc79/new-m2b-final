@@ -167,6 +167,53 @@ class BlogSeoHeadTest extends TestCase
         $this->assertStringContainsString('<meta name="twitter:description" content="'.$cocok[1].'">', $html);
     }
 
+    public function test_landing_page_memuat_schema_faq_website_hreflang_dan_llms_txt(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('"@type": "FAQPage"', $html, 'Schema FAQPage harus ada di beranda.');
+        $this->assertStringContainsString('"@type": "WebSite"', $html, 'Schema WebSite + SearchAction harus ada di layout.');
+        $this->assertStringContainsString('"@type": "LocalBusiness"', $html, 'Schema LocalBusiness harus ada di layout.');
+        $this->assertStringContainsString('hreflang="id"', $html, 'Tag hreflang="id" harus terpasang.');
+        $this->assertStringContainsString('hreflang="x-default"', $html, 'Tag hreflang="x-default" harus terpasang.');
+        $this->assertStringContainsString('<meta property="og:site_name" content="M2B — PT. Mora Multi Berkah">', $html);
+        $this->assertSame(1, substr_count($html, '<h1'), 'Beranda harus punya tepat satu <h1>.');
+
+        // Pastikan og:description & twitter:description di beranda konsisten dengan meta description
+        preg_match('/<meta name="description" content="([^"]*)"/', $html, $descMatch);
+        $this->assertNotEmpty($descMatch);
+        $this->assertStringContainsString('<meta property="og:description" content="'.$descMatch[1].'">', $html);
+        $this->assertStringContainsString('<meta name="twitter:description" content="'.$descMatch[1].'">', $html);
+
+        // Pastikan /llms.txt untuk AI/GEO crawlers menyajikan informasi entitas M2B
+        $llms = $this->get('/llms.txt')->assertOk();
+        $this->assertStringContainsString('PT. Mora Multi Berkah (M2B)', $llms->getContent());
+    }
+
+    public function test_redirect_wp_legacy_p_query_di_root_berfungsi(): void
+    {
+        $this->get('/?p=624')->assertRedirect('/privacy-policy')->assertStatus(301);
+        $this->get('/?p=631')->assertRedirect('/disclaimer')->assertStatus(301);
+        $this->get('/?p=638')->assertRedirect('/ketentuan-layanan')->assertStatus(301);
+    }
+
+    public function test_halaman_legal_memiliki_meta_description_unik(): void
+    {
+        $privacyHtml = $this->get('/privacy-policy')->assertOk()->getContent();
+        $disclaimerHtml = $this->get('/disclaimer')->assertOk()->getContent();
+        $termsHtml = $this->get('/ketentuan-layanan')->assertOk()->getContent();
+
+        preg_match('/<meta name="description" content="([^"]*)"/', $privacyHtml, $m1);
+        preg_match('/<meta name="description" content="([^"]*)"/', $disclaimerHtml, $m2);
+        preg_match('/<meta name="description" content="([^"]*)"/', $termsHtml, $m3);
+
+        $this->assertNotEmpty($m1[1] ?? '');
+        $this->assertNotEmpty($m2[1] ?? '');
+        $this->assertNotEmpty($m3[1] ?? '');
+        $this->assertNotSame($m1[1], $m2[1], 'Meta description halaman legal tidak boleh duplikat.');
+        $this->assertNotSame($m2[1], $m3[1], 'Meta description halaman legal tidak boleh duplikat.');
+    }
+
     private function artikel(int $i, ?string $content = null, ?string $metaDescription = null): Post
     {
         return Post::create([

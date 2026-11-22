@@ -47,12 +47,12 @@
                  onmouseout="this.style.borderColor='#efefed';this.style.background='#fafaf8'">
                 <picture>
                     @if($hasWebp)<source srcset="{{ asset($webp) }}" type="image/webp">@endif
-                    <img src="{{ asset($img) }}" alt="{{ $alt }}"
+                    <img src="{{ asset($img) }}" alt="{{ $alt }}" width="120" height="44"
                          style="max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:0.5;transition:all 0.3s"
                          onmouseover="this.style.filter='grayscale(0)';this.style.opacity='1'"
                          onmouseout="this.style.filter='grayscale(1)';this.style.opacity='0.5'"
                          onerror="this.closest('div').style.display='none'"
-                         loading="lazy">
+                         loading="lazy" decoding="async">
                 </picture>
             </div>
             @endforeach

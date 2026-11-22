@@ -2,6 +2,19 @@
 @section('title', 'Karir di M2B — Bergabung dengan Tim Logistik Terbaik')
 @section('description', 'Bergabunglah dengan M2B dan jadilah bagian dari tim freight forwarder & customs broker terpercaya di Indonesia.')
 
+@section('head')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://m2b.co.id"},
+    {"@@type": "ListItem", "position": 2, "name": "Karir", "item": "https://m2b.co.id/karir"}
+  ]
+}
+</script>
+@endsection
+
 @section('content')
 <div style="background:#0f0f14;padding:64px 40px 56px">
   <div style="max-width:1200px;margin:0 auto">

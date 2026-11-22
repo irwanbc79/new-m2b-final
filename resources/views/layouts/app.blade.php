@@ -12,18 +12,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>@yield('title', 'M2B — Freight Forwarder & Customs Broker Indonesia')</title>
 <meta name="description" content="@yield('description', 'M2B - PT. Mora Multi Berkah. Freight Forwarder & Customs Broker terpercaya dari Medan. Layanan ekspor-impor, bea cukai, door-to-door ke 20+ negara.')">
+<meta property="og:site_name" content="M2B — PT. Mora Multi Berkah">
 <meta property="og:title" content="@yield('title', 'M2B — Freight Forwarder & Customs Broker Indonesia')">
-<meta property="og:description" content="@yield('description', 'PT. Mora Multi Berkah - Mitra logistik ekspor-impor terpercaya.')">
+<meta property="og:description" content="@yield('description', 'M2B - PT. Mora Multi Berkah. Freight Forwarder & Customs Broker terpercaya dari Medan. Layanan ekspor-impor, bea cukai, door-to-door ke 20+ negara.')">
 <meta property="og:image" content="@yield('og_image', asset('images/og-m2b.jpg'))">
+<meta property="og:image:alt" content="@yield('title', 'M2B — Freight Forwarder & Customs Broker Indonesia')">
 <meta name="twitter:image" content="@yield('og_image', asset('images/og-m2b.jpg'))">
+<meta name="twitter:image:alt" content="@yield('title', 'M2B — Freight Forwarder & Customs Broker Indonesia')">
 <meta property="og:url" content="@yield('canonical', $canonicalUrl)">
 <meta name="robots" content="@yield('robots', 'index, follow')">
 <meta property="og:type" content="@yield('og_type', 'website')">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('title', 'M2B — Freight Forwarder & Customs Broker Indonesia')">
-<meta name="twitter:description" content="@yield('description', 'PT. Mora Multi Berkah - Mitra logistik ekspor-impor terpercaya.')">
+<meta name="twitter:description" content="@yield('description', 'M2B - PT. Mora Multi Berkah. Freight Forwarder & Customs Broker terpercaya dari Medan. Layanan ekspor-impor, bea cukai, door-to-door ke 20+ negara.')">
 <link rel="canonical" href="@yield('canonical', $canonicalUrl)">
+<link rel="alternate" hreflang="id" href="@yield('canonical', $canonicalUrl)">
+<link rel="alternate" hreflang="x-default" href="@yield('canonical', $canonicalUrl)">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -97,29 +102,108 @@
 {
   "@@context": "https://schema.org",
   "@@type": "LocalBusiness",
+  "@@id": "https://m2b.co.id/#organization",
   "name": "PT. Mora Multi Berkah (M2B)",
-  "description": "Freight Forwarder & Customs Broker terpercaya berbasis di Medan, Indonesia. Layanan ekspor-impor ke 20+ negara.",
+  "alternateName": ["M2B", "M2B Logistics", "PT Mora Multi Berkah"],
+  "description": "Freight Forwarder & Customs Broker (PPJK) terpercaya berbasis di Medan, Indonesia. Layanan ekspor-impor, customs clearance, undername import, dan door-to-door ke 20+ negara.",
   "url": "https://m2b.co.id",
+  "logo": "https://m2b.co.id/images/logo-m2b.png",
+  "image": "https://m2b.co.id/images/og-m2b.jpg",
   "telephone": "+6281263027818",
   "email": "sales@@m2b.co.id",
+  "priceRange": "$$",
   "address": {
     "@@type": "PostalAddress",
+    "streetAddress": "Komplek Graha Metropolitan Blok G No. 24, Jl. Kapten Sumarsono, Kp. Lalang, Kec. Sunggal",
     "addressLocality": "Medan",
     "addressRegion": "Sumatera Utara",
+    "postalCode": "20114",
     "addressCountry": "ID"
   },
+  "geo": {
+    "@@type": "GeoCoordinates",
+    "latitude": 3.5952,
+    "longitude": 98.6722
+  },
+  "hasMap": "https://maps.app.goo.gl/qxDf2EHjkEngXNGP7",
   "openingHours": "Mo-Sa 08:00-17:00",
-  "sameAs": ["https://m2b.co.id", "https://portal.m2b.co.id"],
+  "openingHoursSpecification": [
+    {
+      "@@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "17:00"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@@type": "ContactPoint",
+      "telephone": "+62-812-6302-7818",
+      "contactType": "sales",
+      "email": "sales@@m2b.co.id",
+      "areaServed": "ID",
+      "availableLanguage": ["Indonesian", "English", "Chinese", "Arabic"]
+    }
+  ],
+  "sameAs": [
+    "https://m2b.co.id",
+    "https://portal.m2b.co.id",
+    "https://ebook.m2b.co.id",
+    "https://www.instagram.com/moramultiberkah",
+    "https://www.facebook.com/MoraMultiBerkah",
+    "https://www.youtube.com/@@moramultiberkahofficial893"
+  ],
   "serviceArea": {"@@type": "Country", "name": "Indonesia"},
+  "areaServed": [
+    {"@@type": "City", "name": "Medan"},
+    {"@@type": "City", "name": "Jakarta"},
+    {"@@type": "City", "name": "Surabaya"},
+    {"@@type": "Country", "name": "Indonesia"}
+  ],
+  "knowsAbout": [
+    "Freight Forwarding",
+    "Customs Brokerage (PPJK)",
+    "Customs Clearance Indonesia",
+    "Export Import Handling",
+    "Undername Import",
+    "Door-to-Door International Shipping",
+    "CEISA 4.0",
+    "HS Code Classification",
+    "Lartas & Import Regulations"
+  ],
   "hasOfferCatalog": {
     "@@type": "OfferCatalog",
     "name": "Layanan Logistik M2B",
     "itemListElement": [
-      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Export Handling"}},
-      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Import Handling"}},
-      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Customs Clearance"}},
-      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Door-to-Door Delivery"}}
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Export Handling", "description": "Pengurusan PEB, COO/SKA, Packing List, dan pengiriman ekspor ke 20+ negara."}},
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Import Handling", "description": "Pengurusan PIB digital CEISA 4.0, kalkulasi Bea Masuk & PDRI, dan pengiriman ke gudang."}},
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Customs Clearance", "description": "Jasa kepabeanan PPJK resmi di Pelabuhan Belawan, Tanjung Priok, Tanjung Perak, dan Soekarno-Hatta."}},
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Door-to-Door Delivery", "description": "Pengiriman lintas negara end-to-end FCL/LCL dari gudang pengirim ke pintu penerima."}},
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Undername Import", "description": "Solusi impor resmi dan 100% legal bagi UMKM dan importir yang belum memiliki API/NIB."}},
+      {"@@type": "Offer", "itemOffered": {"@@type": "Service", "name": "Konsultasi Logistik & Kepabeanan", "description": "Riset klasifikasi HS Code, verifikasi regulasi Lartas, dan perencanaan biaya pengiriman."}}
     ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "WebSite",
+  "@@id": "https://m2b.co.id/#website",
+  "url": "https://m2b.co.id",
+  "name": "M2B — PT. Mora Multi Berkah",
+  "description": "Freight Forwarder & Customs Broker (PPJK) Indonesia — Layanan Ekspor-Impor, Bea Cukai, Undername, dan Door-to-Door.",
+  "inLanguage": "id-ID",
+  "publisher": {
+    "@@id": "https://m2b.co.id/#organization"
+  },
+  "potentialAction": {
+    "@@type": "SearchAction",
+    "target": {
+      "@@type": "EntryPoint",
+      "urlTemplate": "https://m2b.co.id/blog/?search={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
   }
 }
 </script>
@@ -375,7 +459,7 @@ window.trackM2BLead = function(action, category, label, value) {
       <span x-text="$store.lang.t('💼 Inquiry B2B', '💼 B2B Inquiry', '💼 B2B 询盘', '💼 استعلام B2B')">💼 Inquiry B2B</span>
     </a>
     {{-- Hamburger button — mobile only --}}
-    <button @click="mobileOpen = !mobileOpen" class="show-mobile"
+    <button @click="mobileOpen = !mobileOpen" class="show-mobile" aria-label="Buka menu navigasi" title="Menu Navigasi"
       style="margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid #e5e2dc;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0">
       <span :style="mobileOpen ? 'transform:rotate(45deg) translate(5px,5px)' : ''" style="display:block;width:20px;height:2px;background:#0f0f14;border-radius:2px;transition:transform .2s"></span>
       <span x-show="!mobileOpen" style="display:block;width:20px;height:2px;background:#0f0f14;border-radius:2px"></span>
@@ -584,6 +668,7 @@ window.trackM2BLead = function(action, category, label, value) {
       </div>
       {{-- Kanan: Google Maps --}}
       <iframe
+        title="Lokasi Kantor PT. Mora Multi Berkah (M2B) di Google Maps"
         src="https://maps.google.com/maps?q=PT+Mora+Multi+Berkah+Jl+Kapten+Sumarsono+Komplek+Graha+Metropolitan+Medan&output=embed&z=16"
         width="100%" height="260"
         style="border:0;display:block;min-height:260px"
@@ -606,7 +691,7 @@ window.trackM2BLead = function(action, category, label, value) {
 </footer>
 
 {{-- Scroll to Top --}}
-<button class="print-hide scroll-to-top-btn" x-data="{ show: false }" x-init="window.addEventListener('scroll', () => show = window.scrollY > 300)" x-show="show" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" @click="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="print-hide scroll-to-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas" x-data="{ show: false }" x-init="window.addEventListener('scroll', () => show = window.scrollY > 300)" x-show="show" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" @click="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 {{-- Floating Buttons (eBook, WhatsApp right; Language switcher left) --}}
 <div class="print-hide">

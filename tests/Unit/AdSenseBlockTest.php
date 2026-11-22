@@ -2,11 +2,13 @@
 
 namespace Tests\Unit;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Tests\TestCase;
 
 class AdSenseBlockTest extends TestCase
 {
+    use RefreshDatabase;
     public function test_it_renders_a_configured_production_slot(): void
     {
         config()->set('app.env', 'production');

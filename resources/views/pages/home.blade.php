@@ -1,6 +1,64 @@
 @extends('layouts.app')
+@section('title', 'M2B — Freight Forwarder & Jasa Kepabeanan (PPJK) Indonesia')
+@section('description', 'PT. Mora Multi Berkah (M2B) adalah Freight Forwarder & Customs Broker (PPJK) resmi di Medan. Layanan ekspor-impor, customs clearance, undername & door-to-door.')
 
 @section('head')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "Berapa estimasi biaya customs clearance di M2B?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Biaya customs clearance bervariasi tergantung HS Code, nilai barang, dan jenis jalur (hijau/merah). M2B memberikan kalkulasi transparan termasuk bea masuk, PPN, PPh 22, dan handling fee — tanpa hidden cost. Hubungi kami untuk penawaran resmi."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Apakah M2B bisa mengurus impor untuk UMKM yang belum punya API?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Ya! Kami menyediakan layanan Undername Import khusus untuk importir yang belum memiliki Angka Pengenal Impor (API). 100% legal — M2B bertindak sebagai importir of record, sementara Anda tetap pemilik sah barang."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Berapa lama proses customs clearance di Pelabuhan Belawan?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Rata-rata 1–3 hari kerja untuk jalur hijau. Jalur merah bisa 3–7 hari tergantung kompleksitas pemeriksaan. M2B memiliki akses langsung ke sistem CEISA 4.0 dan relasi kuat di pelabuhan Belawan, Tanjung Priok, dan Tanjung Perak."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Dokumen apa saja yang diperlukan untuk ekspor?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Untuk ekspor standar: Commercial Invoice, Packing List, Bill of Lading/AWB, dan COO/SKA (Certificate of Origin) jika diperlukan negara tujuan. M2B membantu menyiapkan dan memverifikasi semua dokumen hingga PEB (Pemberitahuan Ekspor Barang)."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Apakah M2B menyediakan layanan door-to-door ke luar negeri?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Ya! Kami melayani door-to-door ke 25+ negara — dari pickup di gudang Anda, customs clearance di Indonesia, pengiriman internasional, customs di negara tujuan, hingga last-mile delivery. Satu PIC dari awal hingga akhir."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Bagaimana cara melacak status shipment saya?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Anda dapat memantau status shipment, mengunduh dokumen, dan melihat invoice secara real-time melalui Portal M2B (portal.m2b.co.id) atau menghubungi langsung tim M2B via WhatsApp (+62 812-6302-7818) selama jam operasional (Senin–Sabtu, 08.00–17.00 WIB)."
+      }
+    }
+  ]
+}
+</script>
 <style>
 @media(max-width:768px){
   .home-hero-h1{font-size:34px!important;letter-spacing:-1px!important}
@@ -585,7 +643,7 @@
   <div style="position:absolute;inset:0;overflow:hidden">
     <picture style="display:block;width:100%;height:100%">
       <source srcset="{{ asset('images/hero-port.webp') }}" type="image/webp">
-      <img src="{{ asset('images/hero-port.jpg') }}" alt="" width="1280" height="853" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block">
+      <img src="{{ asset('images/hero-port.jpg') }}" alt="Pelabuhan Kontainer Ekspor Impor & Layanan Freight Forwarding PT. Mora Multi Berkah (M2B)" width="1280" height="853" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block">
     </picture>
   </div>
   <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(11,17,32,0.92) 40%,rgba(11,17,32,0.55) 75%,rgba(11,17,32,0.25) 100%)"></div>
@@ -1280,7 +1338,7 @@
         <div style="position:absolute;top:20px;right:20px;background:#1e3a5f;color:#fff;font-size:10px;padding:3px 10px;border-radius:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase" x-text="$store.lang.t('{{ addslashes($s['badge']['id']) }}', '{{ addslashes($s['badge']['en']) }}', '{{ addslashes($s['badge']['zh']) }}', '{{ addslashes($s['badge']['ar']) }}')">{{ $s['badge']['id'] }}</div>
         @endif
         <div style="font-size:28px;margin-bottom:14px">{{ $s['icon'] }}</div>
-        <div style="font-family:Syne;font-weight:700;font-size:17px;margin-bottom:8px;color:{{ $i === 0 ? '#fff' : '#0f0f14' }}" x-text="$store.lang.t('{{ addslashes($s['title']['id']) }}', '{{ addslashes($s['title']['en']) }}', '{{ addslashes($s['title']['zh']) }}', '{{ addslashes($s['title']['ar']) }}')">{{ $s['title']['id'] }}</div>
+        <h3 style="font-family:Syne;font-weight:700;font-size:17px;margin-bottom:8px;color:{{ $i === 0 ? '#fff' : '#0f0f14' }}" x-text="$store.lang.t('{{ addslashes($s['title']['id']) }}', '{{ addslashes($s['title']['en']) }}', '{{ addslashes($s['title']['zh']) }}', '{{ addslashes($s['title']['ar']) }}')">{{ $s['title']['id'] }}</h3>
         <div style="font-size:13px;color:{{ $i === 0 ? 'rgba(255,255,255,0.55)' : '#777' }};line-height:1.7;margin-bottom:14px" x-text="$store.lang.t('{{ addslashes($s['desc']['id']) }}', '{{ addslashes($s['desc']['en']) }}', '{{ addslashes($s['desc']['zh']) }}', '{{ addslashes($s['desc']['ar']) }}')">{{ $s['desc']['id'] }}</div>
         <div style="font-size:12px;color:#4a9eda;font-weight:700;display:flex;align-items:center;gap:6px" x-text="$store.lang.t('Pelajari lebih lanjut →', 'Learn more →', '查看详情 →', 'معرفة المزيد ←')">Pelajari lebih lanjut →</div>
       </div>
@@ -1391,7 +1449,7 @@
       <div style="text-align:center;padding:0 20px;position:relative;z-index:1">
         <div style="width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid #1e3a5f;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;box-shadow:0 0 0 6px #f7f5f0">{{ $step['icon'] }}</div>
         <div style="font-family:Syne;font-weight:800;font-size:48px;color:rgba(30,58,95,0.1);position:absolute;top:-8px;left:50%;transform:translateX(-50%);line-height:1">0{{ $k+1 }}</div>
-        <div style="font-family:Syne;font-weight:700;font-size:15px;margin-bottom:8px" x-text="$store.lang.t('{{ addslashes($step['title']['id']) }}', '{{ addslashes($step['title']['en']) }}', '{{ addslashes($step['title']['zh']) }}', '{{ addslashes($step['title']['ar']) }}')">{{ $step['title']['id'] }}</div>
+        <h3 style="font-family:Syne;font-weight:700;font-size:15px;margin-bottom:8px" x-text="$store.lang.t('{{ addslashes($step['title']['id']) }}', '{{ addslashes($step['title']['en']) }}', '{{ addslashes($step['title']['zh']) }}', '{{ addslashes($step['title']['ar']) }}')">{{ $step['title']['id'] }}</h3>
         <div style="font-size:13px;color:#777;line-height:1.7" x-text="$store.lang.t('{{ addslashes($step['desc']['id']) }}', '{{ addslashes($step['desc']['en']) }}', '{{ addslashes($step['desc']['zh']) }}', '{{ addslashes($step['desc']['ar']) }}')">{{ $step['desc']['id'] }}</div>
       </div>
       @endforeach
@@ -1514,7 +1572,7 @@
         :style="hov ? 'background:rgba(30,58,95,0.22);border-color:rgba(74,158,218,0.35);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.3)' : ''">
         <div style="width:46px;height:46px;border-radius:12px;background:rgba(30,58,95,0.45);color:#4a9eda;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin-bottom:16px;transition:background .25s"
           :style="hov ? 'background:rgba(30,58,95,0.7)' : ''">{{ $f['icon'] }}</div>
-        <div style="font-family:Syne;font-weight:700;font-size:16px;color:#fff;margin-bottom:8px" x-text="$store.lang.t('{{ addslashes($f['title']['id']) }}', '{{ addslashes($f['title']['en']) }}', '{{ addslashes($f['title']['zh']) }}', '{{ addslashes($f['title']['ar']) }}')">{{ $f['title']['id'] }}</div>
+        <h3 style="font-family:Syne;font-weight:700;font-size:16px;color:#fff;margin-bottom:8px" x-text="$store.lang.t('{{ addslashes($f['title']['id']) }}', '{{ addslashes($f['title']['en']) }}', '{{ addslashes($f['title']['zh']) }}', '{{ addslashes($f['title']['ar']) }}')">{{ $f['title']['id'] }}</h3>
         <div style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.7;flex:1" x-text="$store.lang.t('{{ addslashes($f['desc']['id']) }}', '{{ addslashes($f['desc']['en']) }}', '{{ addslashes($f['desc']['zh']) }}', '{{ addslashes($f['desc']['ar']) }}')">{{ $f['desc']['id'] }}</div>
         <div x-show="hov" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
           style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(74,158,218,0.25)">
@@ -1537,7 +1595,7 @@
       <div style="border-radius:16px;overflow:hidden;aspect-ratio:4/5;border:1px solid #e5e2dc;box-shadow:0 16px 48px rgba(0,0,0,0.12);position:relative">
         <picture style="display:block;width:100%;height:100%">
           <source srcset="{{ asset('images/director-eka.webp').'?v=20261025' }}" type="image/webp">
-          <img src="{{ asset('images/director-eka.jpg').'?v=20261025' }}" alt="Eka Mayang Sari Harahap, S.E." style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
+          <img src="{{ asset('images/director-eka.jpg').'?v=20261025' }}" alt="Eka Mayang Sari Harahap, S.E. — Direktur PT. Mora Multi Berkah (M2B)" width="400" height="500" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
         </picture>
         <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(11,17,32,0.8),transparent);padding:20px 18px 16px">
           <div style="font-family:Syne;font-weight:800;font-size:14px;color:#fff">Eka Mayang Sari Harahap, S.E.</div>
@@ -1741,14 +1799,14 @@
       <div class="marquee-items">
         @foreach($row1Photos as $photo)
         <div class="mosaic-item">
-          <img src="{{ $photo->url }}" alt="M2B Field Documentation" loading="lazy" />
+          <img src="{{ $photo->url }}" alt="Dokumentasi Operasional Kepabeanan & Logistik M2B" width="85" height="85" loading="lazy" decoding="async" />
         </div>
         @endforeach
       </div>
       <div class="marquee-items" aria-hidden="true">
         @foreach($row1Photos as $photo)
         <div class="mosaic-item">
-          <img src="{{ $photo->url }}" alt="M2B Field Documentation" loading="lazy" />
+          <img src="{{ $photo->url }}" alt="" width="85" height="85" loading="lazy" decoding="async" />
         </div>
         @endforeach
       </div>
@@ -1763,14 +1821,14 @@
       <div class="marquee-items">
         @foreach($row2Photos as $photo)
         <div class="mosaic-item">
-          <img src="{{ $photo->url }}" alt="M2B Field Documentation" loading="lazy" />
+          <img src="{{ $photo->url }}" alt="Dokumentasi Operasional Kepabeanan & Logistik M2B" width="85" height="85" loading="lazy" decoding="async" />
         </div>
         @endforeach
       </div>
       <div class="marquee-items" aria-hidden="true">
         @foreach($row2Photos as $photo)
         <div class="mosaic-item">
-          <img src="{{ $photo->url }}" alt="M2B Field Documentation" loading="lazy" />
+          <img src="{{ $photo->url }}" alt="" width="85" height="85" loading="lazy" decoding="async" />
         </div>
         @endforeach
       </div>
@@ -2035,19 +2093,19 @@ document.addEventListener('DOMContentLoaded', () => {
             'ar' => 'كيف يمكنني تتبع حالة شحنتي؟'
           ],
           'a' => [
-            'id' => 'Anda dapat menghubungi langsung tim M2B via WhatsApp (+62 812-6302-7818) untuk update real-time status shipment. Tim kami merespons dalam hitungan menit selama jam operasional (Senin–Sabtu, 08.00–17.00 WIB).',
-            'en' => 'Contact the M2B team directly via WhatsApp (+62 812-6302-7818) for real-time shipment updates. Our team responds within minutes during business hours (Monday–Saturday, 08:00–17:00 WIB).',
-            'zh' => '您可以在工作时间（周一至周六，印尼西部时间 08:00-17:00）直接通过微信/WhatsApp（+62 812-6302-7818）联系 M2B 团队以获取货物的实时状态更新，我们的团队会在几分钟内进行回复。',
-            'ar' => 'اتصل بفريق M2B مباشرة عبر الواتساب (+62 812-6302-7818) للحصول على تحديثات الشحنة في الوقت الفعلي. يستجيب فريقنا خلال دقائق خلال ساعات العمل (الإثنين–السبت، 08:00–17:00 بتوقيت غرب إندونيسيا).'
+            'id' => 'Anda dapat memantau status shipment, mengunduh dokumen, dan melihat invoice secara real-time melalui Portal M2B (portal.m2b.co.id) atau menghubungi langsung tim M2B via WhatsApp (+62 812-6302-7818). Tim kami merespons dalam hitungan menit selama jam operasional (Senin–Sabtu, 08.00–17.00 WIB).',
+            'en' => 'You can monitor shipment status, download documents, and view invoices in real-time via the M2B Portal (portal.m2b.co.id) or contact the M2B team directly via WhatsApp (+62 812-6302-7818). Our team responds within minutes during business hours (Monday–Saturday, 08:00–17:00 WIB).',
+            'zh' => '您可以通过 M2B 客户门户（portal.m2b.co.id）实时监控货物状态、下载单证与发票，或在工作时间（周一至周六，印尼西部时间 08:00-17:00）直接通过微信/WhatsApp（+62 812-6302-7818）联系 M2B 团队，我们的团队会在几分钟内进行回复。',
+            'ar' => 'يمكنك مراقبة حالة الشحنة وتحميل المستندات والفواتير في الوقت الفعلي عبر بوابة M2B (portal.m2b.co.id) أو الاتصال بفريق M2B مباشرة عبر الواتساب (+62 812-6302-7818). يستجيب فريقنا خلال دقائق خلال ساعات العمل (الإثنين–السبت، 08:00–17:00 بتوقيت غرب إندونيسيا).'
           ]
         ]
       ];
       @endphp
       @foreach($faqs as $i => $faq)
       <div style="border-bottom:1px solid #e5e2dc;padding:4px 0">
-        <button @click="open = open === {{ $i }} ? null : {{ $i }}"
+        <button @click="open = open === {{ $i }} ? null : {{ $i }}" :aria-expanded="open === {{ $i }} ? 'true' : 'false'"
           style="width:100%;text-align:left;padding:20px 0;background:transparent;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:\'DM Sans\',sans-serif">
-          <span style="font-family:Syne;font-weight:700;font-size:16px;color:#0f0f14;line-height:1.4" x-text="$store.lang.t('{{ addslashes($faq['q']['id']) }}', '{{ addslashes($faq['q']['en']) }}', '{{ addslashes($faq['q']['zh']) }}', '{{ addslashes($faq['q']['ar']) }}')">{{ $faq['q']['id'] }}</span>
+          <h3 style="font-family:Syne;font-weight:700;font-size:16px;color:#0f0f14;line-height:1.4;margin:0" x-text="$store.lang.t('{{ addslashes($faq['q']['id']) }}', '{{ addslashes($faq['q']['en']) }}', '{{ addslashes($faq['q']['zh']) }}', '{{ addslashes($faq['q']['ar']) }}')">{{ $faq['q']['id'] }}</h3>
           <span :style="open === {{ $i }} ? 'transform:rotate(45deg)' : ''" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(30,58,95,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;color:#1e3a5f;transition:transform .2s;font-weight:700">+</span>
         </button>
         <div x-show="open === {{ $i }}" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100" style="padding:0 0 20px">

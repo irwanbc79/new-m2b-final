@@ -3,6 +3,28 @@
 @section('description', 'PT. Mora Multi Berkah adalah freight forwarder & PPJK terpercaya berbasis di Medan, melayani ekspor-impor ke 20+ negara.')
 
 @section('head')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "AboutPage",
+  "name": "Tentang M2B — PT. Mora Multi Berkah",
+  "description": "PT. Mora Multi Berkah adalah freight forwarder & PPJK terpercaya berbasis di Medan, melayani ekspor-impor ke 20+ negara.",
+  "url": "https://m2b.co.id/tentang-kami",
+  "mainEntity": {
+    "@@id": "https://m2b.co.id/#organization"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://m2b.co.id"},
+    {"@@type": "ListItem", "position": 2, "name": "Tentang M2B", "item": "https://m2b.co.id/tentang-kami"}
+  ]
+}
+</script>
 <style>
 @media(max-width:768px){
   .about-intro-grid{grid-template-columns:1fr!important;gap:36px!important}
@@ -35,6 +57,7 @@
           <source srcset="{{ asset('images/director-eka.webp').'?v=20261025' }}" type="image/webp">
           <img src="{{ asset('images/director-eka.jpg').'?v=20261025' }}"
                alt="Eka Mayang Sari Harahap, S.E. — Direktur PT. Mora Multi Berkah"
+               width="400" height="500" loading="eager" decoding="async"
                style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
         </picture>
         {{-- Gradient overlay at bottom --}}

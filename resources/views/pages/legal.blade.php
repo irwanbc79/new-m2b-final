@@ -1,5 +1,8 @@
 @extends('layouts.app')
 @section('title', $title . ' — M2B')
+@if(!empty($description))
+@section('description', $description)
+@endif
 
 @section('content')
 <div style="background:#0f0f14;padding:48px 40px 40px">

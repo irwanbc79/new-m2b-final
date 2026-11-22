@@ -13,6 +13,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 Route::get("/", [PageController::class, "home"])->name("home");
 Route::get("/tentang-kami", [PageController::class, "about"])->name("about");
 Route::get("/tim", [PageController::class, "tim"])->name("tim");
+Route::get("/llms.txt", [PageController::class, "llmsTxt"])->name("llms.txt");
 
 /**
  * Halaman GET publik blog tanpa session: HTML-nya boleh di-cache CDN

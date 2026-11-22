@@ -2,6 +2,57 @@
 @section('title', $career->title . ' — Karir M2B')
 @section('description', 'Bergabunglah sebagai ' . $career->title . ' di PT. Mora Multi Berkah. Lihat detail posisi dan cara melamar.')
 
+@section('head')
+@php
+  $empTypeSchema = [
+    'fulltime' => 'FULL_TIME',
+    'parttime' => 'PART_TIME',
+    'internship' => 'INTERN',
+    'kontrak' => 'CONTRACTOR',
+  ][strtolower((string) $career->type)] ?? 'FULL_TIME';
+@endphp
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "JobPosting",
+  "title": "{{ addslashes($career->title) }}",
+  "description": "{{ addslashes(strip_tags((string) ($career->description ?: $career->title))) }}",
+  "datePosted": "{{ ($career->created_at ?? now())->toDateString() }}",
+  @if($career->deadline)
+  "validThrough": "{{ $career->deadline->toDateString() }}",
+  @endif
+  "employmentType": "{{ $empTypeSchema }}",
+  "hiringOrganization": {
+    "@@type": "Organization",
+    "@@id": "https://m2b.co.id/#organization",
+    "name": "PT. Mora Multi Berkah (M2B)",
+    "sameAs": "https://m2b.co.id",
+    "logo": "https://m2b.co.id/images/logo-m2b.png"
+  },
+  "jobLocation": {
+    "@@type": "Place",
+    "address": {
+      "@@type": "PostalAddress",
+      "addressLocality": "{{ addslashes($career->location ?: 'Medan') }}",
+      "addressRegion": "Sumatera Utara",
+      "addressCountry": "ID"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://m2b.co.id"},
+    {"@@type": "ListItem", "position": 2, "name": "Karir", "item": "https://m2b.co.id/karir"},
+    {"@@type": "ListItem", "position": 3, "name": "{{ addslashes($career->title) }}", "item": "{{ url()->current() }}"}
+  ]
+}
+</script>
+@endsection
+
 @section('content')
 <div style="background:#0f0f14;padding:64px 40px 56px">
   <div style="max-width:1200px;margin:0 auto">

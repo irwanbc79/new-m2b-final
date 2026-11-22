@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kalkulator Bea Masuk & Pajak Impor 2026 — M2B')
-@section('description', 'Simulasi perhitungan bea masuk, PPN 11%, PPh Pasal 22 impor, dan nilai pabean CIF secara online dan instan sesuai regulasi Kementerian Keuangan & CEISA 4.0.')
+@section('description', 'Simulasi perhitungan bea masuk, PPN impor, PPh Pasal 22, dan nilai pabean CIF secara online dan instan sesuai regulasi Kementerian Keuangan & CEISA 4.0.')
 
 @section('head')
 <script type="application/ld+json">
@@ -12,11 +12,28 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "All",
   "url": "https://m2b.co.id/blog/kalkulator-bea-masuk",
-  "description": "Simulasi perhitungan bea masuk, PPN 11%, PPh Pasal 22 impor, dan nilai pabean CIF secara online dan instan.",
+  "description": "Simulasi perhitungan bea masuk, PPN impor, PPh Pasal 22, dan nilai pabean CIF secara online dan instan sesuai regulasi DJBC & CEISA 4.0.",
+  "offers": {
+    "@@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  },
   "publisher": {
     "@@type": "Organization",
+    "@@id": "https://m2b.co.id/#organization",
     "name": "PT. Mora Multi Berkah (M2B)"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://m2b.co.id"},
+    {"@@type": "ListItem", "position": 2, "name": "Blog", "item": "https://m2b.co.id/blog/"},
+    {"@@type": "ListItem", "position": 3, "name": "Kalkulator Bea Masuk", "item": "https://m2b.co.id/blog/kalkulator-bea-masuk"}
+  ]
 }
 </script>
 <style>
@@ -345,7 +362,7 @@
                 Kalkulator Bea Masuk &amp; Pajak Impor
             </h1>
             <p class="pabean-calc-subtitle">
-                Simulasi estimasi perhitungan Bea Masuk, PPN 11%, PPh Pasal 22 Impor, dan total billing pabean sesuai formula baku Direktorat Jenderal Bea dan Cukai (DJBC).
+                Simulasi estimasi perhitungan Bea Masuk, PPN Impor (11% / 12%), PPh Pasal 22 Impor, dan total billing pabean sesuai formula baku Direktorat Jenderal Bea dan Cukai (DJBC).
             </p>
         </div>
 
@@ -431,6 +448,15 @@
                             <option value="0">Pembebasan PPh Pasal 22 / Fasilitas (0%)</option>
                         </select>
                     </div>
+
+                    <div class="pabean-calc-group">
+                        <label class="pabean-calc-label">Tarif PPN Impor (%)</label>
+                        <select x-model="ppnPercent" class="pabean-calc-select">
+                            <option value="11">11% — Barang Umum (DPP Nilai Lain 11/12 sesuai PMK 131/2024)</option>
+                            <option value="12">12% — Barang Mewah / Non-DPP Nilai Lain</option>
+                            <option value="0">0% — Fasilitas Pembebasan / Tidak Dipungut PPN</option>
+                        </select>
+                    </div>
                 </div>
 
                 {{-- Results Card --}}
@@ -455,7 +481,7 @@
                                 <span class="pabean-calc-val" x-text="formatRupiah(nilaiImpor)"></span>
                             </div>
                             <div class="pabean-calc-row">
-                                <span>PPN Impor (11%):</span>
+                                <span>PPN Impor (<span x-text="ppnPercent"></span>%):</span>
                                 <span class="pabean-calc-val gold" x-text="formatRupiah(ppnIdr)"></span>
                             </div>
                             <div class="pabean-calc-row">

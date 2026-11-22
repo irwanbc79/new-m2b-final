@@ -26,6 +26,7 @@ CacheLookup off
     # check) dan /portal-m2b-hq (dashboard Filament) ikut ter-301 ke /blog/...
     # Rute satu-segmen baru WAJIB ditambahkan di sini.
     RewriteCond %{REQUEST_URI} !^/csrf-token
+    RewriteCond %{REQUEST_URI} !^/llms\.txt
     RewriteCond %{REQUEST_URI} !^/up
     RewriteCond %{REQUEST_URI} !^/portal-m2b-hq
     RewriteCond %{REQUEST_URI} !^/tentang-kami

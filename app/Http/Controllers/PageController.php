@@ -8,55 +8,70 @@ class PageController extends Controller
 {
     public function home(\App\Services\ExchangeRateService $rateService)
     {
+        if (request()->has('p')) {
+            $wpIdMap = [
+                624 => '/privacy-policy',
+                631 => '/disclaimer',
+                638 => '/ketentuan-layanan',
+            ];
+            $p = (int) request()->get('p');
+            if (isset($wpIdMap[$p])) {
+                return redirect()->to($wpIdMap[$p], 301);
+            }
+        }
+
         $latestPosts = Post::published()->limit(3)->get();
         $rates = $rateService->getRates();
 
-        // Fetch field photos dynamically from portal database (clean, no metadata to preserve confidentiality)
-        $fieldPhotos = collect([]);
-        try {
-            $photosPool = \Illuminate\Support\Facades\DB::connection('portal')
-                ->table('field_photos')
-                ->where('status', 'approved')
-                ->whereNotNull('file_path')
-                ->where('file_path', '!=', '')
-                ->select('id', 'description', 'file_path')
-                ->orderBy('id', 'desc')
-                ->limit(200)
-                ->get();
+        // Fetch field photos dynamically from portal database (cached 1h, clean, no metadata to preserve confidentiality)
+        $fieldPhotos = \Illuminate\Support\Facades\Cache::remember('m2b_home_field_photos', 3600, function () {
+            try {
+                $photosPool = \Illuminate\Support\Facades\DB::connection('portal')
+                    ->table('field_photos')
+                    ->where('status', 'approved')
+                    ->whereNotNull('file_path')
+                    ->where('file_path', '!=', '')
+                    ->select('id', 'description', 'file_path')
+                    ->orderBy('id', 'desc')
+                    ->limit(200)
+                    ->get();
 
-            if ($photosPool->isNotEmpty()) {
-                $blacklist = [
-                    'seal', 'segel', 'penyegelan', 'cro', 'dokumen', 'document', 'paper', 'kertas',
-                    'resi', 'surat', 'packing', 'invoice', 'stnk', 'plat', 'dus', 'karton', 'box',
-                    'timbangan', 'timbang', 'antrian', 'pkb', 'pintu', 'label', 'form', 'slip',
-                    'kondisi', 'identitas', 'ktp', 'sim', 'paspor', 'no', 'nomor', 'number',
-                    'manifest', 'detail', 'berat', 'weight', 'plate', 'nopol', 'tally', 'tag', 'marking'
-                ];
+                if ($photosPool->isNotEmpty()) {
+                    $blacklist = [
+                        'seal', 'segel', 'penyegelan', 'cro', 'dokumen', 'document', 'paper', 'kertas',
+                        'resi', 'surat', 'packing', 'invoice', 'stnk', 'plat', 'dus', 'karton', 'box',
+                        'timbangan', 'timbang', 'antrian', 'pkb', 'pintu', 'label', 'form', 'slip',
+                        'kondisi', 'identitas', 'ktp', 'sim', 'paspor', 'no', 'nomor', 'number',
+                        'manifest', 'detail', 'berat', 'weight', 'plate', 'nopol', 'tally', 'tag', 'marking'
+                    ];
 
-                $filteredPhotos = $photosPool->filter(function ($photo) use ($blacklist) {
-                    if (empty($photo->description)) {
-                        return true;
-                    }
-                    $desc = strtolower($photo->description);
-                    foreach ($blacklist as $word) {
-                        if (str_contains($desc, $word)) {
-                            return false;
+                    $filteredPhotos = $photosPool->filter(function ($photo) use ($blacklist) {
+                        if (empty($photo->description)) {
+                            return true;
                         }
-                    }
-                    return true;
-                });
+                        $desc = strtolower($photo->description);
+                        foreach ($blacklist as $word) {
+                            if (str_contains($desc, $word)) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    });
 
-                $fieldPhotos = $filteredPhotos->shuffle()
-                    ->take(48)
-                    ->map(function ($photo) {
-                        $photo->url = 'https://portal.m2b.co.id/storage/' . $photo->file_path;
-                        return $photo;
-                    })
-                    ->values();
+                    return $filteredPhotos->shuffle()
+                        ->take(48)
+                        ->map(function ($photo) {
+                            $photo->url = 'https://portal.m2b.co.id/storage/' . $photo->file_path;
+                            return $photo;
+                        })
+                        ->values();
+                }
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning('Failed to load field photos from portal: ' . $e->getMessage());
             }
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::warning('Failed to load field photos from portal: ' . $e->getMessage());
-        }
+
+            return collect([]);
+        });
 
         // Fallback to high quality pre-curated photo assets if database is empty or connection fails
         if ($fieldPhotos->isEmpty()) {
@@ -90,39 +105,43 @@ class PageController extends Controller
             $fieldPhotos = collect($fallbackUrls)->map(fn($url) => (object)['url' => $url]);
         }
 
-        // Fetch approved testimonials dynamically from portal database
-        $testimonials = [];
-        try {
-            $dbTestimonials = \Illuminate\Support\Facades\DB::connection('portal')
-                ->table('testimonials')
-                ->where('status', 'approved')
-                ->select('display_name', 'company_name', 'position', 'rating', 'content')
-                ->orderBy('approved_at', 'desc')
-                ->get();
+        // Fetch approved testimonials dynamically from portal database (cached 1h)
+        $testimonials = \Illuminate\Support\Facades\Cache::remember('m2b_home_testimonials', 3600, function () {
+            $result = [];
+            try {
+                $dbTestimonials = \Illuminate\Support\Facades\DB::connection('portal')
+                    ->table('testimonials')
+                    ->where('status', 'approved')
+                    ->select('display_name', 'company_name', 'position', 'rating', 'content')
+                    ->orderBy('approved_at', 'desc')
+                    ->get();
 
-            if ($dbTestimonials->isNotEmpty()) {
-                foreach ($dbTestimonials as $item) {
-                    $testimonials[] = [
-                        'name' => $item->display_name ?: 'Mitra M2B',
-                        'title' => [
-                            'id' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
-                            'en' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
-                            'zh' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
-                            'ar' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
-                        ],
-                        'quote' => [
-                            'id' => '"' . trim($item->content, '" ') . '"',
-                            'en' => '"' . trim($item->content, '" ') . '"',
-                            'zh' => '"' . trim($item->content, '" ') . '"',
-                            'ar' => '"' . trim($item->content, '" ') . '"',
-                        ],
-                        'rating' => $item->rating ?? 5,
-                    ];
+                if ($dbTestimonials->isNotEmpty()) {
+                    foreach ($dbTestimonials as $item) {
+                        $result[] = [
+                            'name' => $item->display_name ?: 'Mitra M2B',
+                            'title' => [
+                                'id' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
+                                'en' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
+                                'zh' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
+                                'ar' => ($item->position ? $item->position . ' — ' : '') . ($item->company_name ?: 'PT. Mora Multi Berkah Client'),
+                            ],
+                            'quote' => [
+                                'id' => '"' . trim($item->content, '" ') . '"',
+                                'en' => '"' . trim($item->content, '" ') . '"',
+                                'zh' => '"' . trim($item->content, '" ') . '"',
+                                'ar' => '"' . trim($item->content, '" ') . '"',
+                            ],
+                            'rating' => $item->rating ?? 5,
+                        ];
+                    }
                 }
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning('Failed to load testimonials from portal: ' . $e->getMessage());
             }
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::warning('Failed to load testimonials from portal: ' . $e->getMessage());
-        }
+
+            return $result;
+        });
 
         // Fallback to high quality existing pre-curated testimonials if portal database is empty or connection fails
         if (empty($testimonials)) {
@@ -196,6 +215,7 @@ class PageController extends Controller
     {
         return view("pages.legal", [
             "title" => "Privacy Policy / Kebijakan Privasi",
+            "description" => "Kebijakan privasi PT. Mora Multi Berkah (M2B) terkait pengumpulan, penggunaan, dan perlindungan data pribadi serta dokumen bisnis kepabeanan klien.",
             "slug" => "privacy-policy",
         ]);
     }
@@ -204,6 +224,7 @@ class PageController extends Controller
     {
         return view("pages.legal", [
             "title" => "Disclaimer / Penafian",
+            "description" => "Penafian (Disclaimer) informasi layanan freight forwarding, regulasi kepabeanan Bea Cukai, dan simulasi kalkulator pajak impor di situs m2b.co.id.",
             "slug" => "disclaimer",
         ]);
     }
@@ -212,7 +233,20 @@ class PageController extends Controller
     {
         return view("pages.legal", [
             "title" => "Ketentuan Layanan",
+            "description" => "Syarat dan ketentuan penggunaan layanan freight forwarding, PPJK (customs brokerage), dan konsultasi logistik ekspor-impor PT. Mora Multi Berkah (M2B).",
             "slug" => "terms",
         ]);
+    }
+
+    public function llmsTxt()
+    {
+        $path = public_path('llms.txt');
+        if (file_exists($path)) {
+            return response((string) file_get_contents($path), 200, [
+                'Content-Type' => 'text/plain; charset=utf-8',
+            ]);
+        }
+
+        abort(404);
     }
 }

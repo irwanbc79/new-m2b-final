@@ -1,0 +1,32 @@
+# PT. Mora Multi Berkah (M2B) — Freight Forwarder & Customs Broker Indonesia
+
+> PT. Mora Multi Berkah (M2B) adalah perusahaan Freight Forwarder dan Pengusaha Pengurusan Jasa Kepabeanan (PPJK / Customs Broker) resmi yang berpusat di Medan, Sumatera Utara, Indonesia. Kami melayani pengurusan ekspor, impor, customs clearance (Pelabuhan Belawan, Tanjung Priok, Tanjung Perak, Bandara Soekarno-Hatta), undername import, pengiriman door-to-door ke 20+ negara, serta konsultasi regulasi kepabeanan (HS Code & Lartas).
+
+## Identitas & Kontak Resmi
+- **Nama Perusahaan:** PT. Mora Multi Berkah (M2B)
+- **Website Utama:** https://m2b.co.id
+- **Portal Klien & ERP:** https://portal.m2b.co.id
+- **Portal E-Book & Toolkit:** https://ebook.m2b.co.id
+- **Alamat Kantor:** Komplek Graha Metropolitan Blok G No. 24, Jl. Kapten Sumarsono, Kp. Lalang, Kec. Sunggal, Kota Medan, Sumatera Utara 20114, Indonesia
+- **Email Bisnis:** sales@m2b.co.id
+- **WhatsApp / Telegram:** +62 812-6302-7818
+- **Jam Operasional:** Senin–Sabtu, 08.00–17.00 WIB
+- **Legalitas & Afiliasi:** Terdaftar resmi di Direktorat Jenderal Bea dan Cukai (DJBC) RI, sistem CEISA 4.0, LNSW (Indonesia National Single Window), NIB/OSS, anggota ALFI (Asosiasi Logistik dan Forwarder Indonesia), dan KADIN.
+
+## Layanan Utama
+- [Export Handling](https://m2b.co.id/#layanan): Pengurusan PEB (Pemberitahuan Ekspor Barang), COO/SKA (Form A, D, E, AK), Packing List, Commercial Invoice, B/L, dan pengiriman ke 20+ negara.
+- [Import Handling](https://m2b.co.id/#layanan): Pengurusan PIB (Pemberitahuan Impor Barang) via CEISA 4.0, kalkulasi transparan Bea Masuk & PDRI (PPN, PPh Pasal 22), penanganan jalur hijau & jalur merah, hingga pengiriman ke gudang.
+- [Customs Clearance / PPJK](https://m2b.co.id/#layanan): Jasa kepabeanan di Pelabuhan Belawan (Medan), Tanjung Priok (Jakarta), Tanjung Perak (Surabaya), dan Bandara Soekarno-Hatta. Preemptive check NHI, penanganan Lartas, dan asistensi keberatan/banding kepabeanan.
+- [Door-to-Door International Shipping](https://m2b.co.id/#layanan): Pengiriman FCL (Full Container Load), LCL (Less than Container Load), dan Air Freight lintas negara dari gudang pengirim hingga pintu penerima.
+- [Undername Import](https://m2b.co.id/#layanan): Solusi impor 100% legal bagi UMKM dan importir yang belum memiliki API-U/API-P atau NIB impor.
+- [Konsultasi Logistik & Kepabeanan](https://m2b.co.id/#layanan): Riset klasifikasi HS Code (BTKI), verifikasi regulasi Lartas, dan perencanaan Incoterms (FOB, CIF, DDP).
+
+## Halaman & Fitur Penting
+- [Beranda & Estimasi Biaya](https://m2b.co.id): Informasi layanan, widget Kurs Pajak Kemenkeu mingguan, kalkulator pajak impor, dan form inquiry B2B.
+- [Tentang M2B](https://m2b.co.id/tentang-kami): Profil perusahaan, visi & misi, kepemimpinan (Direktur: Eka Mayang Sari Harahap, S.E.), dan sertifikasi legalitas.
+- [Tim M2B](https://m2b.co.id/tim): Daftar manajemen dan tim operasional PPJK & logistik M2B.
+- [Blog Ekspor Impor & Regulasi Bea Cukai](https://m2b.co.id/blog/): Panduan praktis ekspor-impor, regulasi bea cukai terbaru, studi kasus komoditas, dan tips UMKM go-global.
+- [Kalkulator Bea Masuk & Pajak Impor](https://m2b.co.id/blog/kalkulator-bea-masuk): Alat simulasi interaktif perhitungan Nilai Pabean (CIF), Bea Masuk, PPN Impor, dan PPh Pasal 22 sesuai standar CEISA 4.0 DJBC.
+- [Karir di M2B](https://m2b.co.id/karir): Informasi lowongan kerja di PT. Mora Multi Berkah.
+- [RSS Feed Blog](https://m2b.co.id/blog/feed): Umpan RSS artikel terbaru M2B.
+- [Sitemap XML](https://m2b.co.id/sitemap.xml): Peta situs lengkap halaman statis dan ratusan artikel panduan ekspor-impor.
