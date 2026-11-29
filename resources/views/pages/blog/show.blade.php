@@ -184,15 +184,11 @@ window.addEventListener('scroll',function(){
         {!! $para !!}@if($i < $total - 1)</p>@endif
         {{-- Slot 1: Above the fold (setelah paragraf ke-2) --}}
         @if($i === 1)<x-adsense-block type="above_fold" />@endif
-        {{-- Slot 2: In-article (tengah konten / setiap 5-6 paragraf) --}}
+        {{-- Slot 2: In-article (tengah konten; 1 slot fokus agar viewability & eCPM tinggi bersama Auto Ads) --}}
         @if($total >= 7 && $i === 5)<x-adsense-block type="in_content" />@endif
-        @if($total > 12 && $i === 10)<x-adsense-block type="in_content" />@endif
       @endforeach
       <!-- google_ad_section_end -->
     </div>
-
-    {{-- Slot 3: Below Content (tepat setelah artikel selesai, sebelum komentar / related) --}}
-    <x-adsense-block type="post_read" />
 
     {{-- Interactive Calculator Contextual Callout --}}
     <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);border-radius:14px;padding:24px 28px;margin:32px 0;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(15,23,42,0.12)">

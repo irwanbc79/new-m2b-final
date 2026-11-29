@@ -352,6 +352,9 @@ body{background:#f7f5f0;font-family:'DM Sans',sans-serif;color:#0f0f14;font-size
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5616961797801657" crossorigin="anonymous"></script>
+{{-- Google AdSense Ad Blocking Recovery (Funding Choices) --}}
+<script async src="https://fundingchoicesmessages.google.com/i/pub-5616961797801657?ers=1" data-cfasync="false"></script>
+<script data-cfasync="false">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
 <style>
   ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .ad-container:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
@@ -1091,7 +1094,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     observer.unobserve(ad);
                 }
             });
-        }, { rootMargin: '250px 0px' });
+        }, { rootMargin: '50px 0px', threshold: 0.1 });
 
         lazyAds.forEach(function(ad) {
             adObserver.observe(ad);
