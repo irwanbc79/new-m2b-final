@@ -190,6 +190,9 @@ window.addEventListener('scroll',function(){
       <!-- google_ad_section_end -->
     </div>
 
+    {{-- Slot 3: Post-read Display Ad (tepat setelah selesai baca artikel agar viewability tinggi) --}}
+    <x-adsense-block type="post_read" />
+
     {{-- Interactive Calculator Contextual Callout --}}
     <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);border-radius:14px;padding:24px 28px;margin:32px 0;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(15,23,42,0.12)">
       <div style="flex:1;min-width:260px">
@@ -208,6 +211,40 @@ window.addEventListener('scroll',function(){
            onclick="if (window.trackM2BLead) window.trackM2BLead('click_calculator_cta', 'Blog Contextual CTA', 'post_callout')"
            style="display:inline-flex;align-items:center;gap:8px;background:#f5b91c;color:#0f0f14;padding:12px 20px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;transition:transform .15s">
           <span>🧮 Buka Kalkulator Pabean</span> →
+        </a>
+      </div>
+    </div>
+
+    {{-- Free 30-Episode Comic Series Funnel (blog → ebook.m2b.co.id/stories.html) --}}
+    <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1.5px solid #f5b91c;border-radius:14px;padding:24px 28px;margin:24px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(245,185,28,0.12)">
+      <div style="flex:1;min-width:260px">
+        <div style="display:inline-flex;align-items:center;gap:6px;background:#0f172a;color:#f5b91c;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.3px;margin-bottom:8px"
+             x-text="$store.lang.t('🎬 KOMIK EDUKASI GRATIS • 30 EPISODE', '🎬 FREE EDUCATIONAL COMIC • 30 EPISODES', '🎬 免费教育漫画 • 30 集', '🎬 قصص مصورة تعليمية مجانية • ٣٠ حلقة')">
+          🎬 KOMIK EDUKASI GRATIS • 30 EPISODE
+        </div>
+        <div style="font-family:Syne,sans-serif;font-weight:800;font-size:18px;color:#0f172a;margin-bottom:4px"
+             x-text="$store.lang.t('M2B Logistics Stories: Belajar Ekspor-Impor Lewat Cerita Kasus Nyata', 'M2B Logistics Stories: Learn Export-Import Through Real Case Comics', 'M2B 物流故事：通过真实案例漫画学习进出口', 'قصص M2B اللوجستية: تعلم الاستيراد والتصدير عبر قصص واقعية')">
+          M2B Logistics Stories: Belajar Ekspor-Impor Lewat Cerita Kasus Nyata
+        </div>
+        <div style="font-size:13px;color:#5c4813;line-height:1.55"
+             x-text="$store.lang.t('Mulai dari drama demurrage di pelabuhan, HS Code meleset, hingga strategi pengeluaran barang — ringan dibaca 3 menit per episode!', 'From port demurrage drama and HS Code pitfalls to cargo release strategies — an easy 3-minute read per episode!', '从港口滞期费风波、HS 编码误区到提货策略 — 每集只需 3 分钟轻松阅读！', 'من دراما غرامات التأخير في الميناء وأخطاء رمز HS إلى استراتيجيات الإفراج عن البضائع — قراءة خفيفة في ٣ دقائق لكل حلقة!')">
+          Mulai dari drama demurrage di pelabuhan, HS Code meleset, hingga strategi pengeluaran barang — ringan dibaca 3 menit per episode!
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+        <a href="https://ebook.m2b.co.id/episode-01.html?utm_source=blog&amp;utm_medium=post_card&amp;utm_campaign=comic_stories"
+           target="_blank" rel="noopener"
+           onclick="if (window.trackM2BLead) window.trackM2BLead('click_comic_ep01', 'Blog Comic Funnel', 'post_card')"
+           style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap"
+           x-text="$store.lang.t('🎬 Baca Episode 01 Gratis →', '🎬 Read Episode 01 Free →', '🎬 免费阅读第 01 集 →', '🎬 اقرأ الحلقة ٠١ مجاناً ←')">
+          🎬 Baca Episode 01 Gratis →
+        </a>
+        <a href="https://ebook.m2b.co.id/stories.html?utm_source=blog&amp;utm_medium=post_card&amp;utm_campaign=comic_stories"
+           target="_blank" rel="noopener"
+           onclick="if (window.trackM2BLead) window.trackM2BLead('click_comic_catalog', 'Blog Comic Funnel', 'post_card')"
+           style="display:inline-block;text-align:center;color:#1e3a5f;font-weight:700;font-size:12px;text-decoration:underline"
+           x-text="$store.lang.t('📚 Lihat Katalog 30 Episode', '📚 View All 30 Episodes', '📚 查看全部 30 集目录', '📚 عرض قائمة الـ ٣٠ حلقة')">
+          📚 Lihat Katalog 30 Episode
         </a>
       </div>
     </div>
@@ -282,6 +319,18 @@ window.addEventListener('scroll',function(){
           <h4 style="font-family:Syne;font-weight:800;font-size:14px;color:#0b1120;margin-bottom:8px">🧮 Kalkulator Bea Masuk</h4>
           <p style="font-size:12px;color:#64748b;line-height:1.5;margin-bottom:12px">Hitung estimasi Bea Masuk, PPN 11%, dan PPh 22 impor barang secara instan &amp; akurat.</p>
           <a href="{{ route('blog.kalkulator') }}" style="display:block;text-align:center;padding:8px 14px;background:#1e3a5f;color:#fff;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">Coba Sekarang →</a>
+        </div>
+        <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1.5px solid #f5b91c;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(245,185,28,0.08)">
+          <div style="font-size:10px;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">🎬 Seri Komik 30 Episode</div>
+          <h4 style="font-family:Syne;font-weight:800;font-size:14px;color:#0b1120;margin-bottom:8px">M2B Logistics Stories</h4>
+          <p style="font-size:12px;color:#5c4813;line-height:1.5;margin-bottom:12px">Belajar kasus nyata kepabeanan, demurrage &amp; ekspor-impor lewat komik berseri gratis.</p>
+          <a href="https://ebook.m2b.co.id/episode-01.html?utm_source=blog&amp;utm_medium=post_sidebar&amp;utm_campaign=comic_stories"
+             target="_blank" rel="noopener"
+             onclick="if (window.trackM2BLead) window.trackM2BLead('click_comic_ep01', 'Blog Comic Funnel', 'post_sidebar')"
+             style="display:block;text-align:center;padding:8px 14px;background:#0f172a;color:#f5b91c;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:6px">Mulai Episode 01 →</a>
+          <a href="https://ebook.m2b.co.id/stories.html?utm_source=blog&amp;utm_medium=post_sidebar&amp;utm_campaign=comic_stories"
+             target="_blank" rel="noopener"
+             style="display:block;text-align:center;font-size:11.5px;color:#1e3a5f;font-weight:700;text-decoration:underline">Katalog 30 Episode</a>
         </div>
       </div>
     </aside>

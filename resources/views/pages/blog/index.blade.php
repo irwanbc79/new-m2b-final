@@ -224,6 +224,26 @@
 
     {{-- ─── RIGHT COLUMN: SIDEBAR ─── --}}
     <aside style="display:flex; flex-direction:column; gap:28px;" class="blog-sidebar">
+
+      {{-- Free 30-Episode Comic Series Widget --}}
+      <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%); border:1.5px solid #f5b91c; border-radius:20px; padding:24px; box-shadow: 0 6px 20px rgba(245,185,28,0.1)">
+        <div style="display:inline-block; background:#0f172a; color:#f5b91c; font-size:10px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; padding:3px 10px; border-radius:20px; margin-bottom:10px"
+             x-text="$store.lang.t('🎬 Komik Gratis • 30 Episode', '🎬 Free Comic • 30 Episodes', '🎬 免费漫画 • 30 集', '🎬 قصص مصورة مجانية • ٣٠ حلقة')">🎬 Komik Gratis • 30 Episode</div>
+        <h3 style="font-family:Syne; font-weight:800; font-size:16px; color:#0b1120; margin-bottom:8px;"
+            x-text="$store.lang.t('M2B Logistics Stories', 'M2B Logistics Stories', 'M2B 物流故事漫画', 'قصص M2B اللوجستية')">M2B Logistics Stories</h3>
+        <p style="font-size:12.5px; color:#5c4813; line-height:1.6; margin-bottom:16px;"
+           x-text="$store.lang.t('Pahami kasus nyata kepabeanan, HS Code, Incoterms & demurrage lewat komik 3 menit per episode.', 'Understand real customs, HS Code, Incoterms & demurrage cases in 3-minute comic episodes.', '通过每集 3 分钟的漫画了解真实的报关、HS 编码、国际贸易术语和滞期费案例。', 'افهم الحالات الواقعية للجمارك ورمز HS وIncoterms وغرامات التأخير في حلقات مصورة مدتها ٣ دقائق.')">Pahami kasus nyata kepabeanan, HS Code, Incoterms &amp; demurrage lewat komik 3 menit per episode.</p>
+        <a href="https://ebook.m2b.co.id/episode-01.html?utm_source=blog&amp;utm_medium=index_sidebar&amp;utm_campaign=comic_stories"
+           target="_blank" rel="noopener"
+           onclick="if (window.trackM2BLead) window.trackM2BLead('click_comic_ep01', 'Blog Comic Funnel', 'index_sidebar')"
+           style="display:block; text-align:center; padding:11px 16px; border-radius:10px; background:#0f172a; color:#f5b91c; text-decoration:none; font-weight:700; font-size:13px; margin-bottom:8px"
+           x-text="$store.lang.t('🎬 Baca Episode 01 →', '🎬 Read Episode 01 →', '🎬 阅读第 01 集 →', '🎬 اقرأ الحلقة ٠١ ←')">🎬 Baca Episode 01 →</a>
+        <a href="https://ebook.m2b.co.id/stories.html?utm_source=blog&amp;utm_medium=index_sidebar&amp;utm_campaign=comic_stories"
+           target="_blank" rel="noopener"
+           onclick="if (window.trackM2BLead) window.trackM2BLead('click_comic_catalog', 'Blog Comic Funnel', 'index_sidebar')"
+           style="display:block; text-align:center; font-size:12px; color:#1e3a5f; font-weight:700; text-decoration:underline"
+           x-text="$store.lang.t('📚 Katalog Lengkap 30 Episode', '📚 Full 30-Episode Catalog', '📚 查看全部 30 集', '📚 القائمة الكاملة (٣٠ حلقة)')">📚 Katalog Lengkap 30 Episode</a>
+      </div>
       
       {{-- Popular Posts Widget --}}
       <div style="background:#fff; border:1px solid #e5e2dc; border-radius:20px; padding:24px; box-shadow: 0 4px 16px rgba(0,0,0,0.02)">
