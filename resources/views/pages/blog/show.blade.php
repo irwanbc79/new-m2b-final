@@ -193,6 +193,9 @@ window.addEventListener('scroll',function(){
     {{-- Slot 3: Post-read Display Ad (tepat setelah selesai baca artikel agar viewability tinggi) --}}
     <x-adsense-block type="post_read" />
 
+    {{-- Kotak CTA Kontekstual EximPedia (utm_source=blog_m2b) --}}
+    @include('pages.blog.partials.eximpedia-cta', ['post' => $post, 'variant' => 'inline'])
+
     {{-- Interactive Calculator Contextual Callout --}}
     <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);border-radius:14px;padding:24px 28px;margin:32px 0;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(15,23,42,0.12)">
       <div style="flex:1;min-width:260px">
@@ -315,6 +318,7 @@ window.addEventListener('scroll',function(){
     <aside class="blog-show-sidebar" style="width:300px;flex-shrink:0;">
       <div style="position:sticky;top:20px;display:flex;flex-direction:column;gap:20px;">
         <x-adsense-block type="sidebar" />
+        @include('pages.blog.partials.eximpedia-cta', ['post' => $post, 'variant' => 'sidebar'])
         <div style="background:#fff;border:1px solid #e5e2dc;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,0.02)">
           <h4 style="font-family:Syne;font-weight:800;font-size:14px;color:#0b1120;margin-bottom:8px">🧮 Kalkulator Bea Masuk</h4>
           <p style="font-size:12px;color:#64748b;line-height:1.5;margin-bottom:12px">Hitung estimasi Bea Masuk, PPN 11%, dan PPh 22 impor barang secara instan &amp; akurat.</p>
